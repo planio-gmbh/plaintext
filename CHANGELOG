@@ -19,6 +19,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   replaced by `stdin`, the name tesseract has for it, instead of the path of
   the file. A command wrapping tesseract has to pass this argument on.
 
+### Fixed
+- Text from an extraction command that exceeds `max_plaintext_bytes` is cut off
+  there again. Since 0.4.0 it raised `Plaintext::CommandFailed` instead,
+  because the command fails to write the rest of its output.
+
 ## [0.4.0] - 2026-09-21
 
 ### Added

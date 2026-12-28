@@ -4,7 +4,9 @@ require 'pathname'
 
 module Plaintext
   # Raised when an extraction command exits with a non-zero status. Whatever
-  # the command wrote to STDOUT before failing is discarded.
+  # the command wrote to STDOUT before failing is discarded. The status does
+  # not count if the output was not read to its end, because of a size limit:
+  # the command then fails to write the rest.
   class CommandFailed < StandardError; end
 
   class ExternalCommandHandler < FileHandler
@@ -24,12 +26,17 @@ module Plaintext
     def shellout(cmd, options = {}, &block)
       stdin = options[:stdin]
       mode, redirection = stdin ? ["r", { in: stdin }] : ["r+", {}]
+      cut_off = false
       result = IO.popen(cmd, mode, **redirection) do |io|
         io.binmode
         io.close_write unless stdin || options[:write_stdin]
-        block.call(io) if block_given?
+        if block_given?
+          output = block.call(io)
+          cut_off = !io.eof?
+          output
+        end
       end
-      raise CommandFailed, "#{cmd.join(' ')} failed: #{$?}" unless $?.success?
+      raise CommandFailed, "#{cmd.join(' ')} failed: #{$?}" unless cut_off || $?.success?
       result
     end
 
