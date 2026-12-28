@@ -23,6 +23,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Text from an extraction command that exceeds `max_plaintext_bytes` is cut off
   there again. Since 0.4.0 it raised `Plaintext::CommandFailed` instead,
   because the command fails to write the rest of its output.
+- Require ActiveSupport 6.0, the first version to have `String#truncate_bytes`.
+  0.4.0 could be installed with older versions, but then raised
+  `NoMethodError` for every file it extracted text from.
 
 ## [0.4.0] - 2026-09-21
 
