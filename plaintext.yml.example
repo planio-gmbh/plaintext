@@ -43,6 +43,9 @@
 #   - __FILE__
 
 # apt-get install tesseract-ocr
+# tesseract gets the image on STDIN, __FILE__ is replaced by its name for that,
+# "stdin". Given the path of a file that is not an image, it would read it as a
+# list of images to extract the text from.
 # tesseract:
 #   - /usr/bin/tesseract
 #   - __FILE__

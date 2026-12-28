@@ -14,15 +14,19 @@ module Plaintext
     #
     # Due to how popen works the command will be executed directly without
     # involving the shell if cmd is an array.
+    #
+    # The command reads its STDIN from options[:stdin], an open file. Without
+    # it, STDIN is empty, or left to the block if options[:write_stdin] is set.
     require 'fileutils'
 
     FILE_PLACEHOLDER = '__FILE__'.freeze
 
     def shellout(cmd, options = {}, &block)
-      mode = "r+"
-      result = IO.popen(cmd, mode) do |io|
+      stdin = options[:stdin]
+      mode, redirection = stdin ? ["r", { in: stdin }] : ["r+", {}]
+      result = IO.popen(cmd, mode, **redirection) do |io|
         io.binmode
-        io.close_write unless options[:write_stdin]
+        io.close_write unless stdin || options[:write_stdin]
         block.call(io) if block_given?
       end
       raise CommandFailed, "#{cmd.join(' ')} failed: #{$?}" unless $?.success?

@@ -114,7 +114,8 @@ catdoc:
 fulltext = Plaintext::Resolver.new(file, content_type).text
 ```
 
-`text` returns `nil` if no handler matches the content type and raises
+`text` returns `nil` if no handler matches the content type, or if a file
+declared as an image does not start like a PNG, JPEG or TIFF. It raises
 `Plaintext::CommandFailed` if an extraction command exits with a non-zero
 status, for example because it was given a switch it does not support.
 

@@ -6,6 +6,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+- A file declared as image/jpeg, image/png or image/tiff is only given to
+  tesseract if its first bytes are those of such an image, otherwise there is
+  no text (`nil`). tesseract takes any other file for a list of paths and
+  returns the text of every image on that list. An application passing on the
+  content type chosen by the uploader thus let them read the text of any image
+  on the server whose path they knew. Reported by nonbangkok.
+
+### Changed
+- tesseract reads the image from STDIN: `__FILE__` in its configured command is
+  replaced by `stdin`, the name tesseract has for it, instead of the path of
+  the file. A command wrapping tesseract has to pass this argument on.
+
 ## [0.4.0] - 2026-09-21
 
 ### Added
