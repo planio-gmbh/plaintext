@@ -15,4 +15,15 @@ describe Plaintext::XlsxHandler do
         match /lorem ipsum fulltext find me!/
     )
   end
+
+  it 'Should return an empty text for a .xlsx file without strings' do
+    # only numbers: such a file has no xl/sharedStrings.xml
+    file = File.new('spec/fixtures/files/spreadsheet-without-text.xlsx', 'r')
+
+    expect(subject.text(file)).to eq ''
+
+    expect(Plaintext::Resolver.new(file, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet').text).to(
+        eq ''
+    )
+  end
 end

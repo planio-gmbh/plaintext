@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- An office document whose archive lacks the file with its text has an empty
+  text, e.g. an xlsx spreadsheet with numbers only, which has no
+  `xl/sharedStrings.xml`. `Plaintext::Resolver#text` raised `NoMethodError`
+  for such a file.
+
 ## [0.4.1] - 2026-12-28
 
 ### Security

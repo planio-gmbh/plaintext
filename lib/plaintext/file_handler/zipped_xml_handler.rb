@@ -59,6 +59,9 @@ module Plaintext
           end
         end
       end
+      # the archive lacks the file holding the text, as a spreadsheet without
+      # any strings does
+      ''.dup
     end
 
     private
