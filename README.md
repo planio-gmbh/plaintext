@@ -117,7 +117,10 @@ fulltext = Plaintext::Resolver.new(file, content_type).text
 `text` returns `nil` if no handler matches the content type, or if a file
 declared as an image does not start like a PNG, JPEG or TIFF. It raises
 `Plaintext::CommandFailed` if an extraction command exits with a non-zero
-status, for example because it was given a switch it does not support.
+status, for example because it was given a switch it does not support. The
+message ends with the last 1000 bytes the command wrote to STDERR. That output
+may quote the document, so treat the message accordingly if you log it or send
+it to an error tracker.
 
 To limit the number of bytes returned (default is 4MB), set the
 `max_plaintext_bytes` property on the resolver instance before calling `text`.
