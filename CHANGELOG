@@ -6,6 +6,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- The `Plaintext::CommandFailed` message ends with the last 1000 bytes of what
+  the command wrote to STDERR, e.g. why tesseract could not load a language.
+  Such output may quote the document, so parts of it can end up wherever the
+  exception is reported.
+- STDERR of an extraction command is a pipe now. The gem passes it on to its
+  own STDERR as it arrives, and waits at most a second for it to close after
+  the command has exited. If that STDERR is slow, what is still unread then
+  goes into the exception message only. A process the command left behind gets a broken pipe
+  if it writes to STDERR after that.
+
 ### Fixed
 - An office document whose archive lacks the file with its text has an empty
   text, e.g. an xlsx spreadsheet with numbers only, which has no
